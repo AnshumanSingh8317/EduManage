@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Management | EduManage</title>
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    .sidebar nav {
+      display:flex;
+      flex-direction:column;
+      gap:5px;
+    }
+
+    .sidebar .side-link {
+      display:block;
+      padding:11px 13px;
+      text-decoration:none;
+      color:inherit;
+      border-radius:7px;
+      font-size:14px;
+    }
+
+    .sidebar .side-link:hover {
+      background:rgba(229,163,35,.15);
+    }
+
+    .sidebar .side-link.active {
+      background:#e5a323;
+      color:#142b4a;
+      font-weight:700;
+    }
+
+    .attendance-box {
+      background:white;
+      padding:18px;
+      border-radius:12px;
+      margin:20px 0;
+      box-shadow:0 3px 14px #00000010;
+    }
+
+    .attendance-stats {
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:20px;
+    }
+
+    .attendance-stat {
+      padding:15px;
+      border-radius:10px;
+      flex:1;
+      min-width:100px;
+    }
+
+    .attendance-stat h3 {
+      margin:0 0 5px;
+      font-size:25px;
+    }
+
+    .attendance-stat p {
+      margin:0;
+      font-size:13px;
+    }
+
+    #attendanceSearch {
+      width:100%;
+      max-width:400px;
+      padding:11px;
+      border:1px solid #ccd3dd;
+      border-radius:7px;
+      margin:10px 0 18px;
+      box-sizing:border-box;
+    }
+
+    #attendanceDate {
+      padding:10px;
+      border:1px solid #ccd3dd;
+      border-radius:7px;
+      margin-top:8px;
+    }
+
+    #saveAttendance {
+      background:#142b4a;
+      color:white;
+      border:0;
+      padding:12px 22px;
+      border-radius:7px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    #saveAttendance:hover {
+      background:#e5a323;
+      color:#142b4a;
+    }
+
+    @media(max-width:600px) {
+      .attendance-stats {
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+  <aside class="sidebar">
+    <div class="side-brand">Edu<span>Manage</span></div>
+    <div class="side-label">MAIN MENU</div>
+
+    <nav>
+      <a href="dashboard.html" class="side-link">📊 Dashboard</a>
+      <a href="students.html" class="side-link">👨‍🎓 Students</a>
+      <a href="attendance.html" class="side-link active">📋 Attendance</a>
+      <a href="students.html" class="side-link">📚 Academic Records</a>
+      <a href="results.html" class="side-link">🏆 Results</a>
+      <a href="fees.html" class="side-link">💸 Fees</a>
+      <a href="Faculty.html" class="side-link">🎓 Faculty</a>
+      <a href="reports.html" class="side-link">🌐 Reports Analytics</a>
+      <a href="id-card.html" class="side-link">🪪 Student ID Card</a>
+      <a href="settings.html" class="side-link">⚙️ Settings</a>
+      <a href="notifications.html" class="side-link">🚨 Notifications</a>
+      <a href="student-login.html" class="side-link">📥 Student Portal</a>
+    </nav>
+
+    <button class="logout-btn" onclick="logout()">↪ Logout</button>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <h2>Attendance Management</h2>
+      <span>Admin Panel</span>
+    </header>
+
+    <section class="content">
+
+      <h2>Manage Attendance</h2>
+      <p>Mark and manage daily student attendance.</p>
+
+      <div class="attendance-box">
+
+        <label for="attendanceDate"><b>Select Attendance Date</b></label>
+        <br>
+        <input type="date" id="attendanceDate">
+
+        <div class="attendance-stats">
+
+          <div class="attendance-stat" style="background:#e0f2fe;">
+            <h3 id="totalCount">0</h3>
+            <p>Total Students</p>
+          </div>
+
+          <div class="attendance-stat" style="background:#dcfce7;">
+            <h3 id="presentCount">0</h3>
+            <p>Present</p>
+          </div>
+
+          <div class="attendance-stat" style="background:#fee2e2;">
+            <h3 id="absentCount">0</h3>
+            <p>Absent</p>
+          </div>
+
+          <div class="attendance-stat" style="background:#fef3c7;">
+            <h3 id="lateCount">0</h3>
+            <p>Late</p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="attendance-box">
+
+        <h3>Student Attendance List</h3>
+
+        <input type="text" id="attendanceSearch"
+          placeholder="Search student by name or roll number">
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Roll No.</th>
+                <th>Course</th>
+                <th>Attendance</th>
+              </tr>
+            </thead>
+
+            <tbody id="attendanceTable"></tbody>
+          </table>
+        </div>
+
+        <button id="saveAttendance" style="margin-top:20px;">
+          Save Attendance
+        </button>
+
+        <p id="saveMessage"></p>
+
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/attendance.js"></script>
+
+</body>
+</html>

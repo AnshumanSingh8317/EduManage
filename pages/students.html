@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Admission | EduManage</title>
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    .admission-form { background:#fff; padding:20px; border-radius:12px; box-shadow:0 3px 14px #00000010; margin-bottom:25px; }
+    .form-section { border:1px solid #e5e7eb; border-radius:10px; padding:18px; margin:18px 0; }
+    .form-section h4 { color:#142b4a; margin:0 0 15px; padding-bottom:10px; border-bottom:2px solid #e5a323; }
+    .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .form-field { display:flex; flex-direction:column; gap:6px; min-width:0; }
+    .form-field label { font-size:14px; font-weight:600; color:#26364a; }
+    .form-field input,.form-field select,.form-field textarea { width:100%; box-sizing:border-box; padding:11px; border:1px solid #ccd3dd; border-radius:7px; font:inherit; background:#fff; }
+    .form-field textarea { min-height:75px; resize:vertical; }
+    .form-field small { color:#6b7280; font-size:12px; }
+    .form-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .form-actions button { padding:11px 20px; border:0; border-radius:7px; cursor:pointer; font-weight:600; }
+    #submitBtn { background:#142b4a; color:#fff; }
+    #cancelBtn { background:#e5e7eb; color:#26364a; }
+    .required-mark { color:#dc2626; }
+    .upload-list { font-size:13px; color:#475569; margin-top:5px; }
+
+    /* Navigation menu */
+    .sidebar nav { display:flex; flex-direction:column; gap:5px; }
+    .sidebar .side-link { display:block; padding:11px 13px; text-decoration:none; color:inherit; border-radius:7px; font-size:14px; }
+    .sidebar .side-link:hover { background:rgba(229,163,35,.15); }
+    .sidebar .side-link.active { background:#e5a323; color:#142b4a; font-weight:700; }
+
+    @media(max-width:650px) {
+      .form-grid { grid-template-columns:1fr; }
+      .admission-form { padding:13px; }
+      .form-section { padding:13px; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app-layout">
+
+  <aside class="sidebar">
+    <div class="side-brand">Edu<span>Manage</span></div>
+    <div class="side-label">MAIN MENU</div>
+
+    <nav>
+      <a href="dashboard.html" class="side-link">📊 Dashboard</a>
+      <a href="students.html" class="side-link active">👨‍🎓 Students</a>
+      <a href="attendance.html" class="side-link">📋 Attendance</a>
+      <a href="students.html" class="side-link">📚 Academic Records</a>
+      <a href="results.html" class="side-link">🏆 Results</a>
+      <a href="fees.html" class="side-link">💸 Fees</a>
+      <a href="Faculty.html" class="side-link">🎓 Faculty</a>
+      <a href="reports.html" class="side-link">🌐 Reports Analytics</a>
+      <a href="id-card.html" class="side-link">🪪 Student ID Card</a>
+      <a href="settings.html" class="side-link">⚙️ Settings</a>
+      <a href="notifications.html" class="side-link">🚨 Notifications</a>
+      <a href="student-login.html" class="side-link">📥 Student Portal</a>
+    </nav>
+
+    <button class="logout-btn" onclick="logout()">↪ Logout</button>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <h2>Student Management</h2>
+      <span>Admin Panel</span>
+    </header>
+
+    <section class="content">
+      <h2>Student Admission Management</h2>
+      <p>Register, update and manage complete student information.</p>
+
+      <form id="studentForm" class="admission-form">
+        <h3 id="formTitle">New Student Admission</h3>
+        <input type="hidden" id="editId">
+
+        <div class="form-section">
+          <h4>1. Personal Information</h4>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="name">Full Name <span class="required-mark">*</span></label>
+              <input id="name" type="text" required maxlength="100" placeholder="Enter full name">
+            </div>
+            <div class="form-field">
+              <label for="dob">Date of Birth</label>
+              <input id="dob" type="date">
+            </div>
+            <div class="form-field">
+              <label for="gender">Gender</label>
+              <select id="gender">
+                <option value="">Select gender</option>
+                <option>Male</option><option>Female</option><option>Other</option>
+                <option>Prefer not to say</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="bloodGroup">Blood Group</label>
+              <select id="bloodGroup">
+                <option value="">Select blood group</option>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+                <option>Unknown</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="category">Category</label>
+              <select id="category">
+                <option value="">Select category</option>
+                <option>General</option><option>OBC</option><option>SC</option><option>ST</option><option>EWS</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="nationality">Nationality</label>
+              <input id="nationality" type="text" value="Indian">
+            </div>
+            <div class="form-field">
+              <label for="studentPhoto">Student Photograph</label>
+              <input id="studentPhoto" type="file" accept="image/*">
+              <small>Photo is stored in this browser. Choose a clear image.</small>
+              <div id="photoStatus" class="upload-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h4>2. Contact Information</h4>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="phone">Mobile / WhatsApp Number</label>
+              <input id="phone" type="tel" maxlength="15" placeholder="10 digit mobile number">
+            </div>
+            <div class="form-field">
+              <label for="email">Email Address <span class="required-mark">*</span></label>
+              <input id="email" type="email" required placeholder="student@example.com">
+            </div>
+            <div class="form-field">
+              <label for="altPhone">Alternate Contact Number</label>
+              <input id="altPhone" type="tel" maxlength="15">
+            </div>
+            <div class="form-field">
+              <label for="city">City</label>
+              <input id="city" type="text">
+            </div>
+            <div class="form-field">
+              <label for="state">State</label>
+              <input id="state" type="text">
+            </div>
+            <div class="form-field">
+              <label for="pinCode">PIN Code</label>
+              <input id="pinCode" type="text" maxlength="10">
+            </div>
+            <div class="form-field" style="grid-column:1/-1">
+              <label for="address">Full Address</label>
+              <textarea id="address" placeholder="House number, street, locality, district"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h4>3. Academic Information</h4>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="roll">Roll Number / Student ID <span class="required-mark">*</span></label>
+              <input id="roll" type="text" required placeholder="Enter unique roll number">
+            </div>
+            <div class="form-field">
+              <label for="course">Course / Program <span class="required-mark">*</span></label>
+              <select id="course" required>
+                <option value="">Select Course</option>
+                <option value="MCA">MCA</option><option value="MBA">MBA</option>
+                <option value="BCA">BCA</option><option value="BBA">BBA</option>
+                <option value="B.Tech">B.Tech</option><option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="department">Department</label>
+              <input id="department" type="text" placeholder="e.g. Computer Applications">
+            </div>
+            <div class="form-field">
+              <label for="session">Academic Session</label>
+              <input id="session" type="text" placeholder="e.g. 2026-2028">
+            </div>
+            <div class="form-field">
+              <label for="semester">Semester / Year</label>
+              <select id="semester">
+                <option value="">Select</option>
+                <option>Semester 1</option><option>Semester 2</option>
+                <option>Semester 3</option><option>Semester 4</option>
+                <option>Semester 5</option><option>Semester 6</option>
+                <option>Semester 7</option><option>Semester 8</option>
+                <option>First Year</option><option>Second Year</option><option>Third Year</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="admissionDate">Admission Date</label>
+              <input id="admissionDate" type="date">
+            </div>
+            <div class="form-field">
+              <label for="previousCollege">Previous School / College</label>
+              <input id="previousCollege" type="text">
+            </div>
+            <div class="form-field">
+              <label for="tenthPercentage">10th Percentage</label>
+              <input id="tenthPercentage" type="number" min="0" max="100" step="0.01">
+            </div>
+            <div class="form-field">
+              <label for="twelfthPercentage">12th Percentage</label>
+              <input id="twelfthPercentage" type="number" min="0" max="100" step="0.01">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h4>4. Parent / Guardian Details</h4>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fatherName">Father's Name</label>
+              <input id="fatherName" type="text">
+            </div>
+            <div class="form-field">
+              <label for="fatherPhone">Father's Mobile Number</label>
+              <input id="fatherPhone" type="tel" maxlength="15">
+            </div>
+            <div class="form-field">
+              <label for="motherName">Mother's Name</label>
+              <input id="motherName" type="text">
+            </div>
+            <div class="form-field">
+              <label for="motherPhone">Mother's Mobile Number</label>
+              <input id="motherPhone" type="tel" maxlength="15">
+            </div>
+            <div class="form-field">
+              <label for="guardianName">Guardian Name</label>
+              <input id="guardianName" type="text">
+            </div>
+            <div class="form-field">
+              <label for="guardianOccupation">Guardian Occupation</label>
+              <input id="guardianOccupation" type="text">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h4>5. Documents</h4>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="aadhaar">Aadhaar Number (optional)</label>
+              <input id="aadhaar" type="text" maxlength="12" placeholder="12 digit number">
+              <small>Only enter if necessary; restrict access to this information.</small>
+            </div>
+            <div class="form-field">
+              <label for="documents">Upload Documents</label>
+              <input id="documents" type="file" multiple accept=".pdf,.jpg,.jpeg,.png">
+              <small>PDF/JPG/PNG. Maximum 2 MB per file.</small>
+              <div id="documentStatus" class="upload-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h4>6. Additional Information</h4>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="hostel">Hostel Required</label>
+              <select id="hostel"><option value="">Select</option><option>Yes</option><option>No</option></select>
+            </div>
+            <div class="form-field">
+              <label for="transport">Transport Required</label>
+              <select id="transport"><option value="">Select</option><option>Yes</option><option>No</option></select>
+            </div>
+            <div class="form-field">
+              <label for="emergencyContact">Emergency Contact Number</label>
+              <input id="emergencyContact" type="tel" maxlength="15">
+            </div>
+            <div class="form-field">
+              <label for="studentStatus">Student Status</label>
+              <select id="studentStatus"><option>Active</option><option>Inactive</option><option>Completed</option></select>
+            </div>
+            <div class="form-field" style="grid-column:1/-1">
+              <label for="remarks">Remarks / Additional Notes</label>
+              <textarea id="remarks" placeholder="Any additional information..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn">Save Student Admission</button>
+          <button type="button" id="cancelBtn" onclick="resetForm()" style="display:none">Cancel Edit</button>
+          <button type="button" onclick="resetForm()" style="background:#f1f5f9;color:#26364a">Clear Form</button>
+        </div>
+      </form>
+
+      <div class="student-list">
+        <h3>All Students</h3>
+        <input type="text" id="searchInput" placeholder="Search by name or roll number">
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th><th>Roll No.</th><th>Email</th><th>Course</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/students.js"></script>
+</body>
+</html>

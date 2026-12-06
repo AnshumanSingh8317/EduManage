@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Login | EduManage</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+*{
+ box-sizing:border-box;
+}
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#102b50,#183e70);
+ display:flex;
+ flex-direction:column;
+}
+
+.dashboard-back-btn{
+ display:block;
+ width:100%;
+ text-align:center;
+ margin-top:14px;
+ padding:12px;
+ background:#f28c28;
+ color:white;
+ text-decoration:none;
+ border-radius:9px;
+ font-size:14px;
+ font-weight:bold;
+ transition:.2s;
+}
+.dashboard-back-btn:hover{
+ background:#df7818;
+}
+
+.login-header{
+ width:100%;
+ padding:20px 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ color:white;
+ border-bottom:1px solid #ffffff20;
+}
+.login-brand{
+ font-size:25px;
+ font-weight:800;
+ letter-spacing:.4px;
+}
+.login-brand span{
+ color:#f28c28;
+}
+.header-label{
+ font-size:13px;
+ color:#dbeafe;
+}
+.login-main{
+ flex:1;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:35px 15px;
+}
+.login-card{
+ width:100%;
+ max-width:440px;
+ background:white;
+ border-radius:18px;
+ padding:35px;
+ box-shadow:0 15px 45px #00000030;
+}
+.login-icon{
+ width:68px;
+ height:68px;
+ margin:0 auto 18px;
+ border-radius:18px;
+ background:#fff1df;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:34px;
+}
+.login-card h1{
+ text-align:center;
+ color:#102b50;
+ font-size:25px;
+ margin:0 0 9px;
+}
+.login-subtitle{
+ text-align:center;
+ color:#64748b;
+ font-size:14px;
+ line-height:1.6;
+ margin:0 0 27px;
+}
+.login-field{
+ margin-bottom:19px;
+}
+.login-field label{
+ display:block;
+ color:#334155;
+ font-size:13px;
+ font-weight:bold;
+ margin-bottom:8px;
+}
+.login-field input{
+ width:100%;
+ padding:13px 14px;
+ border:1px solid #cbd5e1;
+ border-radius:9px;
+ font-size:14px;
+ outline:none;
+ background:#fff;
+}
+.login-field input:focus{
+ border-color:#f28c28;
+ box-shadow:0 0 0 3px #f28c2820;
+}
+.password-wrap{
+ position:relative;
+}
+.password-wrap input{
+ padding-right:75px;
+}
+.toggle-password{
+ position:absolute;
+ right:10px;
+ top:50%;
+ transform:translateY(-50%);
+ background:none;
+ border:0;
+ color:#102b50;
+ font-size:12px;
+ font-weight:bold;
+ cursor:pointer;
+ padding:6px;
+}
+.login-button{
+ width:100%;
+ padding:14px;
+ background:#102b50;
+ color:white;
+ border:0;
+ border-radius:9px;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:5px;
+ transition:.2s;
+}
+.login-button:hover{
+ background:#183e70;
+}
+.login-error{
+ color:#dc2626;
+ font-size:13px;
+ text-align:center;
+ margin:14px 0 0;
+}
+.login-info{
+ margin-top:23px;
+ padding:13px;
+ border-radius:9px;
+ background:#f1f5f9;
+ text-align:center;
+ color:#475569;
+ font-size:12px;
+ line-height:1.7;
+}
+.login-info b{
+ color:#102b50;
+}
+.login-footer{
+ text-align:center;
+ color:#dbeafe;
+ font-size:12px;
+ padding:18px;
+}
+.login-footer span{
+ color:#f28c28;
+ font-weight:bold;
+}
+@media(max-width:500px){
+ .login-header{
+  padding:18px 20px;
+ }
+ .login-brand{
+  font-size:22px;
+ }
+ .header-label{
+  font-size:11px;
+ }
+ .login-card{
+  padding:27px 21px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header class="login-header">
+ <div class="login-brand">Edu<span>Manage</span></div>
+ <div class="header-label">STUDENT PORTAL</div>
+</header>
+
+<main class="login-main">
+
+ <section class="login-card">
+
+  <div class="login-icon">🎓</div>
+
+  <h1>Welcome Student!</h1>
+
+  <p class="login-subtitle">
+   Login to your student account and access your academic information.
+  </p>
+
+  <form id="studentLoginForm">
+
+   <div class="login-field">
+    <label for="studentRoll">Roll Number</label>
+    <input
+     type="text"
+     id="studentRoll"
+     placeholder="Enter your Roll Number"
+     autocomplete="username"
+     required
+    >
+   </div>
+
+   <div class="login-field">
+    <label for="studentPassword">Password</label>
+
+    <div class="password-wrap">
+     <input
+      type="password"
+      id="studentPassword"
+      placeholder="Enter your Password"
+      autocomplete="current-password"
+      required
+     >
+
+     <button
+      type="button"
+      class="toggle-password"
+      onclick="toggleStudentPassword()"
+      id="passwordToggle"
+     >SHOW</button>
+    </div>
+   </div>
+
+   <button type="submit" class="login-button">
+    Student Login →
+   </button>
+
+  </form>
+
+<a href="dashboard.html" class="dashboard-back-btn">
+  ← Back to Student Dashboard
+</a>
+
+
+  <p id="studentLoginError" class="login-error"></p>
+
+  <div class="login-info">
+   <b>Demo Login Information</b><br>
+   Default Password: <b>student123</b><br>
+   Use your registered Roll Number to login.
+  </div>
+
+ </section>
+
+</main>
+
+<footer class="login-footer">
+ © 2026 <span>EduManage</span> | Student Management System
+</footer>
+
+<script>
+function toggleStudentPassword(){
+ const password = document.getElementById("studentPassword");
+ const toggle = document.getElementById("passwordToggle");
+
+ if(password.type === "password"){
+  password.type = "text";
+  toggle.textContent = "HIDE";
+ }else{
+  password.type = "password";
+  toggle.textContent = "SHOW";
+ }
+}
+</script>
+
+<script src="../js/student-auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student ID Card Generator - EduManage</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.id-container{max-width:1100px;margin:22px auto;padding:0 15px}
+.id-panel{background:white;border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:0 4px 18px #0f172a12}
+.id-panel h3{margin:0 0 16px;color:#102b50}
+.id-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.id-fields label{font-size:13px;font-weight:bold;display:block;margin-bottom:6px}
+.id-fields input,.id-fields select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:white}
+.id-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.id-primary{background:#102b50;color:white}
+.id-orange{background:#f28c28;color:white}
+.id-actions button{border:0;border-radius:8px;padding:11px 17px;font-weight:bold;cursor:pointer}
+.id-cards{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:15px 0}
+.id-card{width:340px;height:215px;border-radius:13px;overflow:hidden;position:relative;box-shadow:0 5px 18px #0f172a25;background:white}
+.front-head{height:55px;background:#102b50;color:white;display:flex;align-items:center;justify-content:center;text-align:center;padding:5px 12px;border-bottom:5px solid #f28c28}
+.college{font-weight:800;font-size:15px;letter-spacing:.5px}
+.subhead{font-size:9px;margin-top:3px;color:#dbeafe}
+.front-body{display:flex;gap:12px;padding:12px}
+.photo{width:88px;height:105px;object-fit:cover;border:3px solid #f28c28;border-radius:7px;background:#e2e8f0}
+.student-info{flex:1;min-width:0}
+.student-name{font-size:16px;font-weight:800;color:#102b50;margin:2px 0 8px;overflow-wrap:anywhere}
+.info-line{font-size:10px;margin:5px 0;color:#334155}
+.info-line b{color:#102b50}
+.card-foot{position:absolute;bottom:0;left:0;right:0;height:23px;background:#102b50;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:9px}
+.id-card.back{background:linear-gradient(145deg,#fff,#f8fafc)}
+.back-head{height:35px;background:#102b50;color:white;text-align:center;padding:10px;font-size:11px;font-weight:bold;border-bottom:4px solid #f28c28}
+.back-content{display:flex;gap:10px;padding:12px}
+.qr-wrap{width:105px;text-align:center}
+#qrcode{width:96px;height:96px;margin:auto;background:white;padding:4px}
+#qrcode img,#qrcode canvas{max-width:88px!important;max-height:88px!important}
+.qr-caption{font-size:9px;margin-top:4px;color:#475569}
+.back-details{font-size:10px;line-height:1.7;flex:1}
+.back-details b{color:#102b50}
+.signature{position:absolute;bottom:28px;right:15px;border-top:1px solid #64748b;width:105px;text-align:center;font-size:9px;padding-top:3px}
+.back-foot{position:absolute;bottom:0;left:0;right:0;background:#f28c28;color:#102b50;text-align:center;font-size:9px;padding:5px;font-weight:bold}
+.id-hint{font-size:12px;color:#64748b;margin-top:12px}
+.id-empty{text-align:center;padding:35px;color:#64748b}
+@media(max-width:500px){
+ .id-card{width:100%;max-width:340px}
+ .id-cards{gap:18px}
+}
+@media print{
+ @page{size:A4;margin:15mm}
+ body{background:white!important}
+ .sidebar,.topbar,.id-panel:first-child,.no-print{display:none!important}
+ .app-layout{display:block!important}
+ .main-content{margin:0!important;padding:0!important;width:100%!important}
+ .id-container{margin:0;padding:0;max-width:none}
+ #cardArea{display:block!important}
+ .id-cards{display:flex;gap:5mm;justify-content:flex-start;flex-wrap:nowrap;padding:0}
+ .id-card{width:85.6mm;height:54mm;flex:none;box-shadow:none;border:0.2mm solid #bbb;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+ <div class="side-brand">Edu<span>Manage</span></div>
+ <div class="side-label">MAIN MENU</div>
+
+ <nav>
+  <a href="dashboard.html" class="side-link">📊 Dashboard</a>
+  <a href="students.html" class="side-link">👨‍🎓 Students</a>
+  <a href="attendance.html" class="side-link">📋 Attendance</a>
+  <a href="students.html" class="side-link">📚 Academic Records</a>
+  <a href="results.html" class="side-link">🏆 Results</a>
+  <a href="fees.html" class="side-link">💸 Fees</a>
+  <a href="Faculty.html" class="side-link">🎓 Faculty</a>
+  <a href="reports.html" class="side-link">🌐 Reports Analytics</a>
+  <a href="id-card.html" class="side-link active">🪪 Student ID Card</a>
+  <a href="settings.html" class="side-link">⚙️ Settings</a>
+  <a href="notifications.html" class="side-link">🚨 Notifications</a>
+  <a href="student-login.html" class="side-link">📥 Student Portal</a>
+ </nav>
+
+ <button class="logout-btn" onclick="logout()">↪ Logout</button>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+ <div class="id-container">
+
+  <section class="id-panel no-print">
+   <h3>🎓 Generate Student ID Card</h3>
+
+   <div class="id-fields">
+    <div>
+     <label>Select Student</label>
+     <select id="studentSelect">
+      <option value="">-- Select Student --</option>
+     </select>
+    </div>
+
+    <div>
+     <label>College / Institute Name</label>
+     <input id="collegeName" value="EDUMANAGE INSTITUTE">
+    </div>
+
+    <div>
+     <label>Issue Date</label>
+     <input type="date" id="issueDate">
+    </div>
+
+    <div>
+     <label>Valid Until</label>
+     <input type="date" id="validDate">
+    </div>
+   </div>
+
+   <div class="id-actions">
+    <button class="id-primary" onclick="generateIDCard()">Generate ID Card</button>
+    <button class="id-orange" onclick="printIDCard()">Print ID Card</button>
+   </div>
+
+   <p class="id-hint">Student details aur photo existing admission records se automatically load honge.</p>
+  </section>
+
+  <section class="id-panel">
+   <h3 class="no-print">ID Card Preview — Front & Back</h3>
+
+   <div id="emptyMessage" class="id-empty">
+    Please select a student and generate an ID card.
+   </div>
+
+   <div id="cardArea" style="display:none">
+    <div class="id-cards">
+
+     <!-- FRONT SIDE -->
+     <div class="id-card">
+      <div class="front-head">
+       <div>
+        <div class="college" id="frontCollege">EDUMANAGE INSTITUTE</div>
+        <div class="subhead">STUDENT IDENTITY CARD</div>
+       </div>
+      </div>
+
+      <div class="front-body">
+       <img id="studentPhoto" class="photo" alt="Student Photo">
+
+       <div class="student-info">
+        <div class="student-name" id="cardName">Student Name</div>
+        <div class="info-line"><b>ID:</b> <span id="cardID"></span></div>
+        <div class="info-line"><b>Roll No:</b> <span id="cardRoll"></span></div>
+        <div class="info-line"><b>Course:</b> <span id="cardCourse"></span></div>
+        <div class="info-line"><b>Session:</b> <span id="cardSession"></span></div>
+        <div class="info-line"><b>Department:</b> <span id="cardDepartment"></span></div>
+       </div>
+      </div>
+
+      <div class="card-foot">
+       <span id="cardIssue"></span>
+       <span id="cardStatus">ACTIVE</span>
+      </div>
+     </div>
+
+     <!-- BACK SIDE -->
+     <div class="id-card back">
+      <div class="back-head" id="backCollege">STUDENT IDENTITY CARD</div>
+
+      <div class="back-content">
+       <div class="qr-wrap">
+        <div id="qrcode"></div>
+        <div class="qr-caption">SCAN TO VIEW BASIC DETAILS</div>
+       </div>
+
+       <div class="back-details">
+        <div><b>Emergency Contact:</b></div>
+        <div id="cardEmergency">Not Provided</div>
+        <div><b>Valid Until:</b> <span id="cardValid"></span></div>
+        <div><b>Blood Group:</b> <span id="cardBlood"></span></div>
+        <div style="margin-top:5px">If found, please return to the institute office.</div>
+       </div>
+      </div>
+
+      <div class="signature">Authorized Signature</div>
+      <div class="back-foot">THIS CARD IS THE PROPERTY OF THE INSTITUTE</div>
+     </div>
+
+    </div>
+   </div>
+  </section>
+
+ </div>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/id-card.js"></script>
+
+</body>
+</html>

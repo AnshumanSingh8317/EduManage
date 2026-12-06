@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports & Analytics | EduManage</title>
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    .reports-container { padding:25px; }
+
+    .reports-heading {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-bottom:22px;
+    }
+
+    .reports-heading p {
+      color:#666;
+      margin-bottom:0;
+    }
+
+    .report-btn {
+      background:#142b50;
+      color:white;
+      border:0;
+      border-radius:7px;
+      padding:11px 17px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    .report-btn:hover { background:#d97706; }
+
+    .report-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:15px;
+      margin-bottom:24px;
+    }
+
+    .report-card {
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      border-left:4px solid #d97706;
+      box-shadow:0 3px 12px #0000000d;
+    }
+
+    .report-card p {
+      color:#666;
+      margin:0 0 10px;
+    }
+
+    .report-card h2 {
+      color:#142b50;
+      margin:0;
+      font-size:25px;
+    }
+
+    .report-section {
+      background:white;
+      padding:22px;
+      border-radius:12px;
+      margin-bottom:22px;
+      box-shadow:0 3px 12px #0000000d;
+    }
+
+    .report-section h2 {
+      color:#142b50;
+      margin-top:0;
+      font-size:19px;
+    }
+
+    .report-table-wrap { overflow-x:auto; }
+
+    .report-table {
+      width:100%;
+      border-collapse:collapse;
+      min-width:550px;
+    }
+
+    .report-table th,
+    .report-table td {
+      padding:12px;
+      text-align:left;
+      border-bottom:1px solid #e8ebf0;
+    }
+
+    .report-table th {
+      background:#f3f5f8;
+      color:#142b50;
+    }
+
+    .report-bar-row { margin:18px 0; }
+
+    .report-bar-label {
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:7px;
+      font-size:14px;
+    }
+
+    .report-bar-bg {
+      height:12px;
+      background:#e9edf3;
+      border-radius:20px;
+      overflow:hidden;
+    }
+
+    .report-bar-fill {
+      height:100%;
+      background:#d97706;
+      border-radius:20px;
+    }
+
+    .report-status {
+      display:inline-block;
+      padding:5px 9px;
+      border-radius:20px;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .report-pass { background:#d9f7e5; color:#16723a; }
+    .report-fail { background:#fee2e2; color:#b91c1c; }
+
+    .report-two-column {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:20px;
+    }
+
+    .report-note {
+      color:#777;
+      font-size:13px;
+    }
+
+    @media(max-width:600px) {
+      .reports-container { padding:14px; }
+      .report-section { padding:15px; }
+    }
+
+    @media print {
+      .sidebar,
+      .topbar,
+      .report-btn {
+        display:none !important;
+      }
+
+      .reports-container { padding:0; }
+      .report-card,
+      .report-section { box-shadow:none; }
+      body { background:white; }
+      .main-content { margin:0 !important; width:100% !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="side-brand">Edu<span>Manage</span></div>
+
+    <div class="side-label">MAIN MENU</div>
+
+    <nav>
+      <a href="dashboard.html" class="side-link">📊 Dashboard</a>
+      <a href="students.html" class="side-link">👨‍🎓 Students</a>
+      <a href="attendance.html" class="side-link">📋 Attendance</a>
+      <a href="students.html" class="side-link">📚 Academic Records</a>
+      <a href="results.html" class="side-link">🏆 Results</a>
+      <a href="fees.html" class="side-link">💸 Fees</a>
+      <a href="Faculty.html" class="side-link">🎓 Faculty</a>
+      <a href="reports.html" class="side-link active">🌐 Reports Analytics</a>
+      <a href="id-card.html" class="side-link">🪪 Student ID Card</a>
+      <a href="settings.html" class="side-link">⚙️ Settings</a>
+      <a href="notifications.html" class="side-link">🚨 Notifications</a>
+      <a href="student-login.html" class="side-link">📥 Student Portal</a>
+    </nav>
+
+    <button class="logout-btn" onclick="logout()">↪ Logout</button>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <h2>Reports & Analytics</h2>
+      <div class="admin-info">👤 Administrator</div>
+    </header>
+
+    <div class="reports-container">
+
+      <div class="reports-heading">
+        <div>
+          <h1>Reports & Analytics</h1>
+          <p>Complete overview of your institution's performance.</p>
+        </div>
+
+        <button class="report-btn" onclick="window.print()">
+          🖨️ Print Reports
+        </button>
+      </div>
+
+      <!-- MAIN STATISTICS -->
+      <div class="report-grid">
+
+        <div class="report-card">
+          <p>Total Students</p>
+          <h2 id="reportStudents">0</h2>
+        </div>
+
+        <div class="report-card">
+          <p>Total Faculty</p>
+          <h2 id="reportFaculty">0</h2>
+        </div>
+
+        <div class="report-card">
+          <p>Attendance Rate</p>
+          <h2 id="reportAttendance">0%</h2>
+        </div>
+
+        <div class="report-card">
+          <p>Results Recorded</p>
+          <h2 id="reportResults">0</h2>
+        </div>
+
+        <div class="report-card">
+          <p>Pass Students</p>
+          <h2 id="reportPass">0</h2>
+        </div>
+
+        <div class="report-card">
+          <p>Fail Students</p>
+          <h2 id="reportFail">0</h2>
+        </div>
+
+      </div>
+
+      <!-- FEES OVERVIEW -->
+      <section class="report-section">
+
+        <h2>Fees Overview</h2>
+
+        <div class="report-grid">
+
+          <div class="report-card">
+            <p>Total Course Fees</p>
+            <h2 id="reportTotalFees">₹0</h2>
+          </div>
+
+          <div class="report-card">
+            <p>Fees Collected</p>
+            <h2 id="reportCollected">₹0</h2>
+          </div>
+
+          <div class="report-card">
+            <p>Fees Pending</p>
+            <h2 id="reportPending">₹0</h2>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- COURSE AND ATTENDANCE REPORT -->
+      <div class="report-two-column">
+
+        <section class="report-section">
+          <h2>Course-wise Student Report</h2>
+
+          <div id="courseChart">
+            No student data available.
+          </div>
+        </section>
+
+        <section class="report-section">
+          <h2>Attendance Summary</h2>
+
+          <div id="attendanceSummary">
+            No attendance data available.
+          </div>
+        </section>
+
+      </div>
+
+      <!-- SUBJECT REPORT -->
+      <section class="report-section">
+
+        <h2>Subject-wise Average Marks</h2>
+
+        <p class="report-note">
+          Average marks are calculated from all saved student results.
+        </p>
+
+        <div id="subjectChart">
+          No result data available.
+        </div>
+
+      </section>
+
+      <!-- STUDENT RESULT TABLE -->
+      <section class="report-section">
+
+        <h2>Student Result Summary</h2>
+
+        <div class="report-table-wrap">
+
+          <table class="report-table">
+
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Roll Number</th>
+                <th>Percentage</th>
+                <th>Grade</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody id="resultReportTable">
+              <tr>
+                <td colspan="5">No results available.</td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+      <p class="report-note" id="reportUpdated">
+        Reports generated from saved system data.
+      </p>
+
+    </div>
+
+  </main>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="../js/reports.js"></script>
+<script src="../js/app.js"></script>
+
+</body>
+</html>

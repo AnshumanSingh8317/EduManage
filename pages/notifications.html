@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications | EduManage</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.notice-container{
+ max-width:1100px;
+ margin:22px auto;
+ padding:0 15px;
+}
+.notice-heading{
+ margin-bottom:22px;
+}
+.notice-heading h1{
+ color:#102b50;
+ font-size:25px;
+ margin:0 0 7px;
+}
+.notice-heading p{
+ color:#64748b;
+ font-size:14px;
+ margin:0;
+}
+.notice-panel{
+ background:white;
+ border-radius:14px;
+ padding:22px;
+ margin-bottom:22px;
+ box-shadow:0 4px 18px #0f172a12;
+}
+.notice-panel h2{
+ color:#102b50;
+ font-size:19px;
+ margin:0 0 20px;
+ padding-bottom:12px;
+ border-bottom:1px solid #e2e8f0;
+}
+.notice-form{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
+}
+.notice-field label{
+ display:block;
+ font-size:13px;
+ font-weight:bold;
+ color:#334155;
+ margin-bottom:7px;
+}
+.notice-field input,
+.notice-field select,
+.notice-field textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #cbd5e1;
+ border-radius:8px;
+ font-size:14px;
+ background:white;
+ outline:none;
+}
+.notice-field input:focus,
+.notice-field select:focus,
+.notice-field textarea:focus{
+ border-color:#f28c28;
+}
+.notice-description{
+ grid-column:1/-1;
+}
+.notice-field textarea{
+ resize:vertical;
+ min-height:120px;
+}
+.notice-actions{
+ grid-column:1/-1;
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+}
+.notice-actions button{
+ border:0;
+ border-radius:8px;
+ padding:12px 20px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.publish-btn{
+ background:#102b50;
+ color:white;
+}
+.publish-btn:hover{
+ background:#183e70;
+}
+.cancel-btn{
+ background:#e2e8f0;
+ color:#334155;
+}
+.notice-message{
+ font-size:13px;
+ font-weight:bold;
+ margin-top:14px;
+}
+#noticeList{
+ display:grid;
+ gap:14px;
+}
+#noticeList .card{
+ background:#f8fafc;
+ border:1px solid #e2e8f0;
+ border-radius:10px;
+ padding:16px;
+}
+#noticeList .card h3{
+ color:#102b50;
+ margin:0 0 10px;
+}
+#noticeList .card p{
+ color:#475569;
+ margin:7px 0;
+}
+#noticeList .card small{
+ display:block;
+ color:#64748b;
+ margin:10px 0;
+}
+#noticeList .card button{
+ border:0;
+ border-radius:6px;
+ padding:8px 15px;
+ margin:8px 8px 0 0;
+ cursor:pointer;
+ background:#102b50;
+ color:white;
+}
+#noticeList .card button:last-child{
+ background:#dc2626;
+}
+@media(max-width:600px){
+ .notice-form{grid-template-columns:1fr}
+ .notice-description,.notice-actions{grid-column:1}
+ .notice-panel{padding:17px}
+ .notice-heading h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+<aside class="sidebar">
+ <div class="side-brand">Edu<span>Manage</span></div>
+ <div class="side-label">MAIN MENU</div>
+
+ <nav>
+  <a href="dashboard.html" class="side-link">📊 Dashboard</a>
+  <a href="students.html" class="side-link">👨‍🎓 Students</a>
+  <a href="attendance.html" class="side-link">📋 Attendance</a>
+  <a href="students.html" class="side-link">📚 Academic Records</a>
+  <a href="results.html" class="side-link">🏆 Results</a>
+  <a href="fees.html" class="side-link">💸 Fees</a>
+  <a href="Faculty.html" class="side-link">🎓 Faculty</a>
+  <a href="reports.html" class="side-link">🌐 Reports Analytics</a>
+  <a href="id-card.html" class="side-link">🪪 Student ID Card</a>
+  <a href="settings.html" class="side-link">⚙️ Settings</a>
+  <a href="notifications.html" class="side-link active">🚨 Notifications</a>
+  <a href="student-login.html" class="side-link">📥 Student Portal</a>
+ </nav>
+
+ <button class="logout-btn" onclick="logout()">↪ Logout</button>
+</aside>
+
+<main class="main-content">
+
+ <div class="notice-container">
+
+  <div class="notice-heading">
+   <h1>🚨 Notifications & Announcements</h1>
+   <p>Publish notices for all students or a selected course.</p>
+  </div>
+
+  <section class="notice-panel">
+
+   <h2 id="formHeading">Create New Notice</h2>
+
+   <form id="noticeForm" class="notice-form">
+
+    <div class="notice-field">
+     <label for="noticeTitle">Notice Title</label>
+     <input
+      type="text"
+      id="noticeTitle"
+      placeholder="Enter notice title"
+      required
+     >
+    </div>
+
+    <div class="notice-field">
+     <label for="noticeCategory">Category</label>
+     <select id="noticeCategory" required>
+      <option value="General">General</option>
+      <option value="Exam">Exam</option>
+      <option value="Fees">Fees</option>
+      <option value="Holiday">Holiday</option>
+      <option value="Event">Event</option>
+     </select>
+    </div>
+
+    <div class="notice-field">
+     <label for="noticeCourse">Select Target Course</label>
+     <select id="noticeCourse" required>
+      <option value="All Courses">All Courses</option>
+     </select>
+     <small style="color:#64748b;display:block;margin-top:6px;">
+      Courses are loaded automatically from student records.
+     </small>
+    </div>
+
+    <div class="notice-field notice-description">
+     <label for="noticeDescription">Notice Description</label>
+     <textarea
+      id="noticeDescription"
+      rows="5"
+      placeholder="Write notice details..."
+      required
+     ></textarea>
+    </div>
+
+    <div class="notice-actions">
+     <button type="submit" id="saveNoticeBtn" class="publish-btn">
+      Publish Notice
+     </button>
+
+     <button
+      type="button"
+      id="cancelEditBtn"
+      class="cancel-btn"
+      style="display:none;"
+     >
+      Cancel Edit
+     </button>
+    </div>
+
+   </form>
+
+   <p id="noticeMessage" class="notice-message"></p>
+
+  </section>
+
+  <section class="notice-panel">
+   <h2>📢 Published Notices</h2>
+   <div id="noticeList"></div>
+  </section>
+
+ </div>
+
+</main>
+</div>
+
+<script src="../js/notifications.js"></script>
+<script src="../js/app.js"></script>
+
+</body>
+</html>

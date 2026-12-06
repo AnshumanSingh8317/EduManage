@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Marksheet | EduManage</title>
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    body {
+      background: #eef1f5;
+      font-family: Arial, sans-serif;
+      color: #172554;
+    }
+
+    .marksheet-container {
+      max-width: 850px;
+      margin: 30px auto;
+      background: white;
+      padding: 35px;
+      border: 2px solid #172554;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+    }
+
+    .school-header {
+      text-align: center;
+      border-bottom: 3px double #172554;
+      padding-bottom: 18px;
+    }
+
+    .school-header h1 {
+      color: #172554;
+      margin: 5px 0;
+      font-size: 28px;
+      text-transform: uppercase;
+    }
+
+    .school-header p {
+      margin: 5px;
+      color: #555;
+    }
+
+    .marksheet-title {
+      text-align: center;
+      margin: 20px 0;
+      color: #c45b08;
+      font-size: 21px;
+      text-decoration: underline;
+    }
+
+    .student-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 25px 0;
+    }
+
+    .info-item {
+      border-bottom: 1px dotted #777;
+      padding: 8px 0;
+      font-size: 14px;
+    }
+
+    .info-item strong {
+      color: #172554;
+    }
+
+    .marks-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    .marks-table th,
+    .marks-table td {
+      border: 1px solid #172554;
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .marks-table th {
+      background: #172554;
+      color: white;
+    }
+
+    .marks-table tfoot td {
+      font-weight: bold;
+      background: #f1f5f9;
+    }
+
+    .result-summary {
+      margin-top: 25px;
+      padding: 18px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .result-summary p {
+      margin: 4px 0;
+    }
+
+    .pass {
+      color: green;
+      font-weight: bold;
+    }
+
+    .fail {
+      color: red;
+      font-weight: bold;
+    }
+
+    .signature-area {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 65px;
+      gap: 30px;
+    }
+
+    .signature {
+      text-align: center;
+      width: 180px;
+      border-top: 1px solid #172554;
+      padding-top: 8px;
+      font-size: 13px;
+    }
+
+    .print-buttons {
+      text-align: center;
+      margin: 25px;
+    }
+
+    .print-buttons button {
+      padding: 12px 22px;
+      margin: 5px;
+      border: none;
+      border-radius: 6px;
+      background: #172554;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .print-buttons button:last-child {
+      background: #c45b08;
+    }
+
+    @media (max-width: 600px) {
+      .marksheet-container {
+        margin: 10px;
+        padding: 15px;
+      }
+
+      .school-header h1 {
+        font-size: 21px;
+      }
+
+      .student-info,
+      .result-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .marks-table th,
+      .marks-table td {
+        padding: 7px 4px;
+        font-size: 12px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .marksheet-container {
+        max-width: 100%;
+        margin: 0;
+        padding: 15px;
+        border: 2px solid #172554;
+        box-shadow: none;
+      }
+
+      .print-buttons {
+        display: none !important;
+      }
+
+      .marks-table th {
+        background: #172554 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .result-summary,
+      .marks-table tfoot td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="marksheet-container">
+
+  <header class="school-header">
+    <h1 id="schoolName">EDURITE PUBLIC SCHOOL</h1>
+    <p>Recognized Educational Institution</p>
+    <p>Student Academic Record</p>
+  </header>
+
+  <h2 class="marksheet-title">ACADEMIC MARKSHEET</h2>
+
+  <div class="student-info">
+    <div class="info-item">
+      <strong>Student Name:</strong>
+      <span id="studentName">Loading...</span>
+    </div>
+
+    <div class="info-item">
+      <strong>Roll Number:</strong>
+      <span id="studentRoll"></span>
+    </div>
+
+    <div class="info-item">
+      <strong>Class / Course:</strong>
+      <span id="studentClass"></span>
+    </div>
+
+    <div class="info-item">
+      <strong>Academic Session:</strong>
+      <span id="academicSession"></span>
+    </div>
+
+    <div class="info-item">
+      <strong>Result Date:</strong>
+      <span id="resultDate"></span>
+    </div>
+  </div>
+
+  <table class="marks-table">
+    <thead>
+      <tr>
+        <th>S.No.</th>
+        <th>Subject</th>
+        <th>Maximum Marks</th>
+        <th>Obtained Marks</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody id="marksTableBody"></tbody>
+
+    <tfoot>
+      <tr>
+        <td colspan="2">TOTAL</td>
+        <td>500</td>
+        <td id="totalMarks">0</td>
+        <td id="overallStatus"></td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="result-summary">
+    <p><strong>Percentage:</strong> <span id="percentage"></span></p>
+    <p><strong>Grade:</strong> <span id="grade"></span></p>
+    <p><strong>Final Result:</strong> <span id="finalResult"></span></p>
+    <p><strong>Result Status:</strong> <span>Declared</span></p>
+  </div>
+
+  <div class="signature-area">
+    <div class="signature">Class Teacher</div>
+    <div class="signature">Principal</div>
+  </div>
+
+</div>
+
+<div class="print-buttons">
+  <button onclick="window.print()">Print Marksheet</button>
+  <button onclick="window.location.href='results.html'">Back to Results</button>
+</div>
+
+<script src="../js/print.js"></script>
+</body>
+</html>
