@@ -1,0 +1,2 @@
+# EduManage
+Student Management System 
