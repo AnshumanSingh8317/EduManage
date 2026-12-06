@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduManage | Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <aside class="sidebar">
+    <div class="side-brand">Edu<span>Manage</span></div>
+    <div class="side-label">MAIN MENU</div>
+
+    <nav>
+      <a href="dashboard.html" class="side-link active">📊 Dashboard</a>
+      <a href="students.html" class="side-link">👨‍🎓 Students</a>
+      <a href="attendance.html" class="side-link">📋 Attendance</a>
+      <a href="students.html" class="side-link">📚 Academic Records</a>
+      <a href="results.html" class="side-link">🏆 Results</a>
+      <a href="fees.html" class="side-link">💸 Fees</a>
+      <a href="Faculty.html" class="side-link">🎓 Faculty</a>
+      <a href="reports.html" class="side-link">🌐 Reports Analytics</a>
+      <a href="id-card.html" class="side-link">🪪 Student ID Card</a>
+      <a href="settings.html" class="side-link">⚙️ Settings</a>
+      <a href="notifications.html" class="side-link">🚨 Notifications</a>
+      <a href="student-login.html" class="side-link">📥 Student Portal</a>
+    </nav>
+
+    <button class="logout-btn" onclick="logout()">↪ Logout</button>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <h2>Admin Dashboard</h2>
+      <div class="admin-info">👤 Administrator</div>
+    </header>
+
+    <div class="page-heading">
+      <h1>Dashboard Overview</h1>
+      <p>Welcome back! Here's what's happening in your institution.</p>
+    </div>
+
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-icon">👨‍🎓</div>
+        <h3 id="totalStudents">0</h3>
+        <p>Total Students</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <h3>4</h3>
+        <p>Courses</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📋</div>
+        <h3>0%</h3>
+        <p>Attendance</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🏆</div>
+        <h3>0</h3>
+        <p>Results Published</p>
+      </div>
+
+    </section>
+
+    <section class="content-card">
+      <div class="card-heading">
+        <h3>Recent Students</h3>
+        <a href="students.html" class="action-btn">+ Add Student</a>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Roll Number</th>
+              <th>Course</th>
+              <th>Email</th>
+            </tr>
+          </thead>
+          <tbody id="recentStudents"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>
